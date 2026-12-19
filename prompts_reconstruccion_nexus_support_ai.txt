@@ -1,0 +1,68 @@
+PROMPTS PROPUESTOS PARA RECREAR EL PROYECTO NEXUS SUPPORT AI
+===============================================================
+
+Nota: estos cuatro prompts son una reconstrucción plausible y estructurada para orientar la generación del proyecto. No se presentan como los prompts originales exactos ni garantizan por sí solos que un ZIP sea idéntico al entregado; el resultado depende de los archivos, requisitos y herramientas disponibles para el modelo que los ejecute.
+
+PROMPT 1 — PLANIFICACIÓN, ARQUITECTURA Y REQUISITOS
+--------------------------------------------------
+Actúa como arquitecto de software y desarrollador full-stack senior. Construye un proyecto web llamado “Nexus Support AI”, un chatbot de soporte al usuario con interfaz moderna, responsive y fácil de utilizar.
+
+Antes de escribir código:
+1. Define la estructura de carpetas y los componentes principales.
+2. Identifica el framework y las dependencias más adecuadas a partir del repositorio o archivos de referencia proporcionados. No inventes un framework si el proyecto ya tiene uno.
+3. Conserva las tecnologías, convenciones y funcionalidades existentes cuando se trabaje sobre un proyecto base.
+4. Define los flujos principales: bienvenida, envío de mensajes, visualización de respuestas, estados de carga y manejo de errores.
+5. Define criterios de accesibilidad, seguridad y experiencia de usuario.
+
+Entrega un plan breve y después implementa la solución respetando el contexto y los archivos fuente proporcionados.
+
+PROMPT 2 — IMPLEMENTACIÓN DE LA INTERFAZ Y EXPERIENCIA DEL CHATBOT
+-----------------------------------------------------------------
+Implementa la interfaz de Nexus Support AI siguiendo el diseño y la estructura del proyecto base.
+
+Requisitos:
+- Crear una experiencia de chat clara, limpia y adaptable a escritorio y móvil.
+- Incluir encabezado e identidad visual de Nexus Support AI.
+- Mostrar mensajes del usuario y del asistente de forma diferenciada.
+- Incluir campo de texto, botón de envío y envío mediante Enter.
+- Mostrar un estado de carga mientras se genera la respuesta.
+- Mantener el historial de conversación durante la sesión, si la arquitectura existente lo permite.
+- Incluir mensajes de bienvenida y ejemplos de consultas de soporte.
+- Gestionar entradas vacías, errores de red y respuestas fallidas con mensajes comprensibles.
+- Mantener componentes reutilizables y código organizado.
+
+No elimines ni sustituyas funcionalidades existentes que no entren en conflicto con estos requisitos. Verifica que la interfaz compile y que no haya errores de lint o tipos cuando esas herramientas estén configuradas.
+
+PROMPT 3 — INTEGRACIÓN DEL MODELO DE IA MEDIANTE OPENROUTER
+----------------------------------------------------------
+Integra el chatbot con OpenRouter usando una ruta o servicio de backend seguro, de acuerdo con la arquitectura detectada en el proyecto.
+
+Condiciones obligatorias:
+1. Leer la clave desde la variable de entorno OPENROUTER_API_KEY.
+2. Nunca escribir la clave directamente en el código, frontend, repositorio, logs ni documentación pública.
+3. Realizar la llamada al proveedor desde el servidor, no exponer el secreto al navegador.
+4. Configurar el modelo seleccionado mediante una variable de entorno o configuración centralizada, para facilitar su sustitución.
+5. Enviar el historial relevante de mensajes con los roles y el formato que requiere la API.
+6. Manejar respuestas vacías, límites de uso, errores de autenticación, timeouts y fallos del proveedor.
+7. Devolver al frontend una respuesta uniforme y segura.
+8. Incluir instrucciones para configurar OPENROUTER_API_KEY en el entorno de despliegue (por ejemplo, Vercel), sin pedir al usuario que comparta la clave.
+
+Usa la documentación y los endpoints vigentes de OpenRouter que estén disponibles en el entorno de trabajo. No afirmes que la integración funciona hasta ejecutar una prueba real.
+
+PROMPT 4 — VALIDACIÓN, DOCUMENTACIÓN Y GENERACIÓN DEL ZIP FINAL
+----------------------------------------------------------------
+Actúa como responsable de QA y preparación de entregas. Revisa el proyecto Nexus Support AI completo y prepara una entrega reproducible.
+
+Realiza estas tareas:
+1. Instala o verifica dependencias según el gestor que use el proyecto.
+2. Ejecuta las comprobaciones disponibles: build, pruebas, lint y validación de tipos.
+3. Corrige errores atribuibles a los cambios realizados y vuelve a ejecutar las comprobaciones.
+4. Verifica los flujos del chatbot: bienvenida, envío de mensaje, respuesta, carga y manejo de errores.
+5. Comprueba que las variables secretas no estén incluidas en el repositorio ni en el ZIP.
+6. Crea un README con requisitos, instalación, ejecución local, configuración de OPENROUTER_API_KEY y despliegue.
+7. Incluye una descripción de arquitectura, tecnologías detectadas y limitaciones conocidas.
+8. Excluye node_modules, archivos temporales, cachés, secretos, .env con credenciales y artefactos innecesarios.
+9. Genera un ZIP con el código fuente y la documentación necesaria para instalar y ejecutar el proyecto.
+10. Entrega un resumen de archivos incluidos y de las pruebas que realmente se ejecutaron.
+
+No inventes pruebas exitosas, métricas, endpoints ni funcionalidades. Si una comprobación no puede ejecutarse, indícalo claramente y explica cómo realizarla.
